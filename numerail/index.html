@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerail – LABraga Games</title>
+<meta name="description" content="Numerail: Contar com Comboios. Jogo para crianças dos 3 aos 8 anos, de LABraga Games.">
+<meta name="theme-color" content="#5271ff">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<script>
+  // Quando o jogo estiver público, basta pôr aqui "true":
+  // esta página passa a abrir logo a Play Store (o QR code do livro não muda).
+  var PUBLICADO = false;
+  var PLAY = "https://play.google.com/store/apps/details?id=com.labraga.pipeconnect.kids";
+  // Mantém a origem do visitante (ex.: ?from=livro) para as estatísticas do Play Console
+  var origem = new URLSearchParams(location.search).get("from") || "site";
+  var destino = PLAY + "&referrer=" + encodeURIComponent("utm_source=" + origem + "&utm_medium=numerail_page");
+  if (PUBLICADO) location.replace(destino);
+</script>
+<style>
+  :root { --azul:#5271ff; --tinta:#14172b; --suave:#4a4f6a; --fundo:#f4f6ff; --linha:#dfe3f8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--tinta); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.6; }
+  .topo { background:var(--azul); color:#fff; padding:14px 16px; }
+  .topo a { color:#fff; text-decoration:none; font-weight:700; }
+  main { max-width:640px; margin:24px auto; padding:0 16px; }
+  .cartao { background:#fff; border:1px solid var(--linha); border-radius:18px; padding:28px 22px; text-align:center; }
+  .cartao img { width:100%; max-width:420px; height:auto; }
+  h1 { font-size:1.8rem; line-height:1.2; margin:.4em 0 .2em; }
+  .sub { color:var(--suave); margin:0 0 1em; }
+  .selo { display:inline-block; background:#ffe9a8; color:#5a4300; font-weight:700; border-radius:999px; padding:6px 14px; }
+  .botao { display:inline-block; margin-top:16px; background:var(--azul); color:#fff; font-weight:700; text-decoration:none; padding:12px 22px; border-radius:999px; }
+  .en { color:var(--suave); font-size:.95rem; margin-top:1.4em; }
+  footer { text-align:center; color:var(--suave); font-size:.9rem; padding:8px 16px 32px; }
+  footer a { color:var(--suave); }
+</style>
+</head>
+<body>
+<header class="topo"><a href="../">LABraga Games</a></header>
+<main>
+  <div class="cartao">
+    <img src="locomotiva.svg" alt="Locomotiva do Numerail">
+    <h1>Numerail: Contar com Comboios</h1>
+    <p class="sub">Um jogo de comboios para aprender a contar, dos 3 aos 8 anos.</p>
+    <p id="estado"><span class="selo">Brevemente na Google Play</span></p>
+    <p class="en">Numerail: Counting with Trains — coming soon to Google Play.</p>
+    <a class="botao" href="../">Ver os outros jogos LABraga Games</a>
+  </div>
+</main>
+<footer><a href="../pipeconnect-kids/">Política de privacidade</a> · <a href="../legal/numerail/termos.html">Termos de utilização</a> · © 2026 LABraga Games</footer>
+<script>
+  if (PUBLICADO) {
+    document.getElementById("estado").innerHTML = '<a class="botao" href="' + destino + '">Instalar na Google Play</a>';
+  }
+</script>
+</body>
+</html>
