@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LABraga Games – Jogos para telemóvel feitos em Portugal</title>
-<meta name="description" content="Jogos para telemóvel feitos em Portugal: PipeConnect e Sudoku. Grátis no Android.">
+<meta name="description" content="Jogos para telemóvel feitos em Portugal: PipeConnect, Sudoku e Litteratim. Grátis no Android.">
 <meta name="theme-color" content="#5271ff">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -61,6 +61,7 @@
     border: 0; background: transparent; color: #fff; font: inherit; font-weight: 600;
     padding: 6px 14px; border-radius: 999px; cursor: pointer; min-height: 36px;
   }
+  @media (max-width: 420px) { .idioma button { padding: 6px 9px; } }
   .idioma button[aria-pressed="true"] { background: #fff; color: var(--azul-escuro); }
 
   .heroi { display: flex; align-items: center; gap: 36px; padding-top: 44px; }
@@ -139,6 +140,9 @@
       <div class="idioma" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="pt" aria-pressed="true">PT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
       </div>
     </div>
     <div class="heroi">
@@ -207,6 +211,29 @@
         </div>
       </article>
 
+      <!-- ===== Litteratim ===== -->
+      <article class="jogo">
+        <div class="cab">
+          <img class="icone" src="assets/icone-litteratim.png" alt="" width="76" height="76" data-letra="L">
+          <div>
+            <h3>Litteratim</h3>
+            <p class="etiqueta" data-i18n="li_tag">Jogo de palavras</p>
+          </div>
+        </div>
+        <p class="desc" data-i18n="li_desc">Forma palavras com as tuas 7 peças, aproveita as casas de bónus e faz mais pontos. Joga contra o computador, em treino ou com amigos no mesmo telemóvel.</p>
+        <ul>
+          <li data-i18n="li_l1">Contra o computador em 3 níveis, ou de 2 a 4 pessoas</li>
+          <li data-i18n="li_l2">4 dicionários: português (Portugal e Brasil), inglês, espanhol e francês</li>
+          <li data-i18n="li_l3">Funciona sem internet</li>
+        </ul>
+        <div class="rodape">
+          <a class="botao" data-play="com.labragagames.wordgame"
+             href="https://play.google.com/store/apps/details?id=com.labragagames.wordgame"
+             target="_blank" rel="noopener" data-i18n="obter">Obter na Google Play</a>
+          <p class="nota" data-i18n="monet">Grátis, com anúncios entre jogos e compras opcionais.</p>
+        </div>
+      </article>
+
     </div>
     <p class="brevemente" data-i18n="breve">Mais jogos a caminho.</p>
     <p><a href="https://play.google.com/store/apps/developer?id=Labraga+Games" target="_blank" rel="noopener" data-i18n="todos">Ver todos os jogos na Google Play</a></p>
@@ -224,13 +251,15 @@
     <ul>
       <li><a href="legal/pipeconnect/" data-i18n="priv_pc">Privacidade e termos – PipeConnect</a></li>
       <li><a href="legal/sudoku/" data-i18n="priv_su">Privacidade e termos – Sudoku</a></li>
+      <li><a href="litteratim/" data-i18n="priv_li">Privacidade e termos – Litteratim</a></li>
+      <li><a href="legal/" data-i18n="priv_todos">Todos os documentos legais</a></li>
     </ul>
     <div>© 2026 LABraga Games</div>
   </div>
 </footer>
 
 <script>
-  // ===== Textos em PT e EN (o HTML já vem em PT, por isso funciona sem JavaScript) =====
+  // ===== Textos em PT, EN, ES, FR e DE (o HTML já vem em PT, por isso funciona sem JavaScript) =====
   var TEXTOS = {
     pt: {
       tagline: "Jogos para telemóvel feitos em Portugal. Grátis no Android.",
@@ -251,6 +280,13 @@
       contacto_txt: "Dúvidas, sugestões ou problemas num jogo? Escreve-nos.",
       priv_pc: "Privacidade e termos – PipeConnect",
       priv_su: "Privacidade e termos – Sudoku",
+      li_tag: "Jogo de palavras",
+      li_desc: "Forma palavras com as tuas 7 peças, aproveita as casas de bónus e faz mais pontos. Joga contra o computador, em treino ou com amigos no mesmo telemóvel.",
+      li_l1: "Contra o computador em 3 níveis, ou de 2 a 4 pessoas",
+      li_l2: "4 dicionários: português (Portugal e Brasil), inglês, espanhol e francês",
+      li_l3: "Funciona sem internet",
+      priv_li: "Privacidade e termos – Litteratim",
+      priv_todos: "Todos os documentos legais",
       titulo: "LABraga Games – Jogos para telemóvel feitos em Portugal"
     },
     en: {
@@ -272,7 +308,98 @@
       contacto_txt: "Questions, suggestions or a problem in a game? Write to us.",
       priv_pc: "Privacy and terms – PipeConnect",
       priv_su: "Privacy and terms – Sudoku",
+      li_tag: "Word game",
+      li_desc: "Build words with your 7 tiles, use the bonus squares and score more points. Play the computer, practise solo or play with friends on the same phone.",
+      li_l1: "Against the computer at 3 levels, or 2 to 4 players",
+      li_l2: "4 dictionaries: Portuguese (Portugal and Brazil), English, Spanish and French",
+      li_l3: "Works offline",
+      priv_li: "Privacy and terms – Litteratim",
+      priv_todos: "All legal documents",
       titulo: "LABraga Games – Mobile games made in Portugal"
+    },
+    es: {
+      tagline: "Juegos para móvil hechos en Portugal. Gratis en Android.",
+      jogos: "Nuestros juegos",
+      pc_tag: "Puzle de tuberías",
+      pc_desc: "Gira las piezas y conecta todas las tuberías. Niveles infinitos, tres dificultades y estrellas en cada nivel.",
+      pc_l1: "3 dificultades", pc_l2: "Niveles infinitos",
+      su_nome: "Sudoku por LABraga", su_tag: "Sudoku clásico",
+      su_desc: "Sudoku con 4 dificultades, notas, pistas, temas visuales, puzle del día, recompensas diarias y logros.",
+      su_l1: "4 dificultades", su_l2: "Puzle del día y recompensa diaria",
+      langs5: "Disponible en 5 idiomas: PT, EN, ES, FR, DE",
+      li_tag: "Juego de palabras",
+      li_desc: "Forma palabras con tus 7 fichas, aprovecha las casillas de bonificación y suma más puntos. Juega contra el ordenador, practica solo o con amigos en el mismo móvil.",
+      li_l1: "Contra el ordenador en 3 niveles, o de 2 a 4 jugadores",
+      li_l2: "4 diccionarios: portugués (Portugal y Brasil), inglés, español y francés",
+      li_l3: "Funciona sin internet",
+      obter: "Disponible en Google Play",
+      monet: "Gratis, con anuncios entre partidas y compras opcionales.",
+      monet_pc: "Gratis, con anuncios entre partidas.",
+      breve: "Más juegos en camino.",
+      todos: "Ver todos los juegos en Google Play",
+      contacto: "Contacto",
+      contacto_txt: "¿Dudas, sugerencias o un problema en un juego? Escríbenos.",
+      priv_pc: "Privacidad y términos – PipeConnect",
+      priv_su: "Privacidad y términos – Sudoku",
+      priv_li: "Privacidad y términos – Litteratim",
+      priv_todos: "Todos los documentos legales",
+      titulo: "LABraga Games – Juegos para móvil hechos en Portugal"
+    },
+    fr: {
+      tagline: "Jeux mobiles créés au Portugal. Gratuits sur Android.",
+      jogos: "Nos jeux",
+      pc_tag: "Puzzle de tuyaux",
+      pc_desc: "Fais pivoter les pièces et relie tous les tuyaux. Niveaux infinis, trois difficultés et des étoiles à chaque niveau.",
+      pc_l1: "3 difficultés", pc_l2: "Niveaux infinis",
+      su_nome: "Sudoku par LABraga", su_tag: "Sudoku classique",
+      su_desc: "Sudoku avec 4 difficultés, notes, indices, thèmes visuels, puzzle du jour, récompenses quotidiennes et succès.",
+      su_l1: "4 difficultés", su_l2: "Puzzle du jour et récompense quotidienne",
+      langs5: "Disponible en 5 langues : PT, EN, ES, FR, DE",
+      li_tag: "Jeu de lettres",
+      li_desc: "Forme des mots avec tes 7 lettres, profite des cases bonus et marque plus de points. Joue contre l’ordinateur, entraîne-toi seul ou avec des amis sur le même téléphone.",
+      li_l1: "Contre l’ordinateur en 3 niveaux, ou de 2 à 4 joueurs",
+      li_l2: "4 dictionnaires : portugais (Portugal et Brésil), anglais, espagnol et français",
+      li_l3: "Fonctionne sans internet",
+      obter: "Disponible sur Google Play",
+      monet: "Gratuit, avec des publicités entre les parties et des achats facultatifs.",
+      monet_pc: "Gratuit, avec des publicités entre les parties.",
+      breve: "D’autres jeux arrivent bientôt.",
+      todos: "Voir tous les jeux sur Google Play",
+      contacto: "Contact",
+      contacto_txt: "Une question, une suggestion ou un problème dans un jeu ? Écris-nous.",
+      priv_pc: "Confidentialité et conditions – PipeConnect",
+      priv_su: "Confidentialité et conditions – Sudoku",
+      priv_li: "Confidentialité et conditions – Litteratim",
+      priv_todos: "Tous les documents juridiques",
+      titulo: "LABraga Games – Jeux mobiles créés au Portugal"
+    },
+    de: {
+      tagline: "Handyspiele aus Portugal. Kostenlos für Android.",
+      jogos: "Unsere Spiele",
+      pc_tag: "Rohr-Puzzle",
+      pc_desc: "Drehe die Teile und verbinde alle Rohre. Unendlich viele Level, drei Schwierigkeitsgrade und Sterne für jedes Level.",
+      pc_l1: "3 Schwierigkeitsgrade", pc_l2: "Unendlich viele Level",
+      su_nome: "Sudoku von LABraga", su_tag: "Klassisches Sudoku",
+      su_desc: "Sudoku mit 4 Schwierigkeitsgraden, Notizen, Tipps, Designs, Tagesrätsel, täglichen Belohnungen und Erfolgen.",
+      su_l1: "4 Schwierigkeitsgrade", su_l2: "Tagesrätsel und tägliche Belohnung",
+      langs5: "In 5 Sprachen verfügbar: PT, EN, ES, FR, DE",
+      li_tag: "Wortspiel",
+      li_desc: "Lege Wörter mit deinen 7 Steinen, nutze die Bonusfelder und hol die meisten Punkte. Spiele gegen den Computer, übe allein oder mit Freunden am selben Handy.",
+      li_l1: "Gegen den Computer in 3 Stufen oder mit 2 bis 4 Personen",
+      li_l2: "4 Wörterbücher: Portugiesisch (Portugal und Brasilien), Englisch, Spanisch und Französisch",
+      li_l3: "Funktioniert offline",
+      obter: "Jetzt bei Google Play",
+      monet: "Kostenlos, mit Werbung zwischen den Spielen und optionalen Käufen.",
+      monet_pc: "Kostenlos, mit Werbung zwischen den Spielen.",
+      breve: "Weitere Spiele sind unterwegs.",
+      todos: "Alle Spiele bei Google Play ansehen",
+      contacto: "Kontakt",
+      contacto_txt: "Fragen, Vorschläge oder ein Problem in einem Spiel? Schreib uns.",
+      priv_pc: "Datenschutz und Nutzungsbedingungen – PipeConnect",
+      priv_su: "Datenschutz und Nutzungsbedingungen – Sudoku",
+      priv_li: "Datenschutz und Nutzungsbedingungen – Litteratim",
+      priv_todos: "Alle rechtlichen Dokumente",
+      titulo: "LABraga Games – Handyspiele aus Portugal"
     }
   };
 
@@ -300,7 +427,7 @@
       var k = els[i].getAttribute("data-i18n");
       if (t[k]) els[i].textContent = t[k];
     }
-    document.documentElement.lang = (lang === "en") ? "en" : "pt-PT";
+    document.documentElement.lang = (lang === "pt") ? "pt-PT" : lang;
     document.title = t.titulo;
     var bs = document.querySelectorAll(".idioma button");
     for (var j = 0; j < bs.length; j++) {
@@ -329,7 +456,9 @@
 
   var guardado = null;
   try { guardado = localStorage.getItem("lang"); } catch (e) {}
-  var inicial = guardado || ((navigator.language || "pt").toLowerCase().indexOf("pt") === 0 ? "pt" : "en");
+  // 1.ª visita: segue a língua do telemóvel/navegador; se não for uma das 5, fica em inglês
+  var nav = (navigator.language || "pt").toLowerCase().slice(0, 2);
+  var inicial = (guardado && TEXTOS[guardado]) ? guardado : (TEXTOS[nav] ? nav : "en");
 
   document.querySelectorAll(".idioma button").forEach(function (b) {
     b.addEventListener("click", function () { aplicarIdioma(b.getAttribute("data-lang")); });
